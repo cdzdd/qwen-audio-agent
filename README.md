@@ -27,6 +27,8 @@ tells you:
 
 ## News
 
+- **2026-12-26 · [v2.3.0](https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0)**
+  🖥️ [Skydive](https://github.com/QwenAudio/qwen-audio-agent/blob/main/docs/desktop/dual-brain.md) brings voice control to the macOS desktop app. Control apps, annotate the screen, and change instructions mid-task. 🎙️ New voice frontends include Gemini 4 Live and Doubao Seed Realtime 1.0 (audio only).
 - **2026-12-06 · [v2.2.0](https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.2.0)**
   🎙️ Adds GPT Live and Qwen Audio 3.1 Live, connecting native task delegation to backend Agents; 🚘 adds a four-zone interaction simulator to the smart cockpit example; 🎵 adds a [music assistant example](https://github.com/QwenAudio/qwen-audio-agent/blob/main/examples/music-assistant/README.md).
 - **2026-11-10 · [v2.1.0](https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.1.0)**
@@ -113,8 +115,9 @@ tasks. They integrate independently and can be combined as needed.
 | [Google Gemini Live](docs/voice-frontends/google-live.md) | Cloud | Google API Key | Live video input |
 | [Qwen3.5-Omni Realtime](docs/voice-frontends/qwen-omni-realtime.md) | Cloud | Bailian API Key | Live video input |
 | [Qwen3.8 Omni Flash Realtime](docs/voice-frontends/qwen-omni-realtime.md) | Cloud | Bailian API Key + workspace-specific endpoint | Live video input |
-| [Seeduplex 3.0 Realtime](docs/configuration/frontend.md#choose-a-service) | Cloud | Volcengine Speech API Key | — |
-| [StepAudio 3 Realtime](docs/voice-frontends/stepfun.md) | Cloud | StepFun API Key | — |
+| [Seeduplex 3.0 Realtime](docs/configuration/frontend.md#volcengine) | Cloud | Volcengine Speech API Key | Full-duplex voice, tool calling |
+| [Seed Realtime 1.0](docs/configuration/frontend.md#volcengine) | Cloud | Volcengine Speech API Key | Tool calling; currently integrated for audio input only |
+| [StepAudio 3 Realtime](docs/voice-frontends/stepfun.md) | Cloud | StepFun API Key | Full-duplex voice, tool calling |
 | [Speech-to-Speech](docs/voice-frontends/speech-to-speech.md) | Self-hosted | Start the service and set its URL | Service-managed STT / LLM / TTS |
 | [MiniCPM-o 4.5](docs/voice-frontends/minicpm-o.md) | Local or cloud | Compatible service URL | Live video input, no tool calling |
 
@@ -132,6 +135,7 @@ changing the Gateway's core voice-session or backend-task logic.
 | --- | --- | --- | --- |
 | None | N/A | Frontend-only mode, no backend config needed | ★★★★★ |
 | Bare LLM | Built-in Chat Completions | OpenAI-compatible API key, URL, and model | Experimental |
+| [Skydive](https://github.com/QwenAudio/qwen-audio-agent/blob/main/docs/desktop/dual-brain.md) | Built into the macOS desktop app | Qwen Audio Realtime + a vision model API key | — |
 | Qwen Code | Native ACP | One-click install, user config required | ★★★★★ |
 | OpenCode | Native ACP | One-click install + Bailian config | ★★★★★ |
 | OpenClaw | Built-in ACP bridge | One-click install + Bailian config | ★★★★★ |
@@ -152,6 +156,16 @@ integration; four stars indicate active development or not yet fully verified.
 For detailed configuration and capability boundaries, see the
 [backend Agent documentation](docs/backends/overview.md) and
 [configuration guide](docs/configuration.md).
+
+### Control your Mac by voice
+
+Use the embedded Gateway in the macOS desktop app. Choose **Qwen Audio Realtime** as the voice frontend, select **Skydive** under **Settings → Backend Agent**, configure your vision model, and grant Microphone, Screen Recording, and Accessibility permissions.
+
+Try “Open the browser and search for Nanjing University.” You can change your mind mid-task with “Search for Southeast University instead.” When the results appear, say “Highlight the link to the official website.” The highlight leaves the page unchanged.
+
+During a task, press `⌘⇧Esc` to stop and exit Skydive.
+
+> Skydive is off by default. When enabled, it can send screenshots of your primary display and recent transcripts to the configured vision service, even during casual conversation. Move sensitive content off the screen first.
 
 ## Installation
 

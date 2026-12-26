@@ -1,11 +1,11 @@
 {
   "name": "@qwen-audio-agent/desktop",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "type": "module",
   "main": "src/main.mjs",
   "scripts": {
-    "prestart": "node ../scripts/build-desktop-computer-use.mjs",
+    "prestart": "node ../scripts/prepare-skydive.mjs && node ../scripts/build-desktop-computer-use.mjs",
     "start": "electron .",
     "test": "node --test"
   },
